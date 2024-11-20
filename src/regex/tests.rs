@@ -139,7 +139,7 @@ fn test_edge_cases_and_unicode() {
 #[test]
 fn test_error_conditions() {
     assert!(matches!(Regex::new("a+?"), Err(Error::NoLazy)));
-    assert!(matches!(Regex::new("^a"), Err(Error::NoEmpty)));
+    assert!(matches!(Regex::new(r"\ba"), Err(Error::NoWordBoundary)));
     assert!(matches!(Regex::new(r"(?-u:[a-z])"), Err(Error::NoBytes)));
     // Validation must still run even when concatenated with an empty class.
     assert!(matches!(Regex::new(r"(a+?)[^\s\S]"), Err(Error::NoLazy)));
